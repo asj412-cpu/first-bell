@@ -1535,3 +1535,20 @@ h3 { font-size: 18px; }
 .gate-links .btn { flex: 1 1 auto; }
 .field input.pin-input, .gate-card .field input.pin-input { font-size: 22px; letter-spacing: 0.5em; text-align: center; }
 .pin-help { font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted, #8a7a70) !important; font-weight: 400 !important; }
+
+.pairing-board { margin: 16px 0; }
+.pairing-chains { display: grid; gap: 12px; margin: 0 0 16px; }
+.pairing-chain {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(122, 154, 116, 0.12), #fffdf9 70%);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 720px) {
+  .pairing-chain { font-size: 18px; }
+}

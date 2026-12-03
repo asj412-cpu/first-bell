@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconBack } from '../components/Icons.jsx'
+import PairingBoard from '../components/PairingBoard.jsx'
 import { ideaCount } from '../lib/exchange.js'
 import { checkManualPairs, freeReceivers, notInDrawing } from '../lib/profiles.js'
 import { useBell } from '../lib/store.jsx'
@@ -70,20 +71,24 @@ export default function SecretSanta() {
     return (
       <div>
         <Link to="/gifts" className="back-link"><IconBack /> Gift lists</Link>
+        <div className="kicker">Christmas 2026</div>
         <h1>Secret Santa</h1>
         {notInDrawing(state.giftAccess) ? (
-          <>
-            <p className="lede">
-              Andrew or Megan runs the drawing. You’re not in this year’s Secret Santa, but you can still keep your own wish list and shop from anyone’s list.
-            </p>
-            <Link className="btn primary big" to="/gifts/family">Everyone’s lists</Link>
-          </>
+          <p className="lede">
+            You’re not in this year’s Secret Santa, but you can still keep your own wish list and shop from anyone’s list.
+          </p>
         ) : (
-          <>
-            <p className="lede">Andrew or Megan runs the drawing. You only see the person you are assigned.</p>
-            <Link className="btn primary big" to="/gifts/assignment">Your person</Link>
-          </>
+          <p className="lede">
+            You can see the full drawing below, and open the person you are buying for.
+          </p>
         )}
+        <PairingBoard />
+        <div className="stack-links" style={{ marginTop: 16 }}>
+          {!notInDrawing(state.giftAccess) && (
+            <Link className="btn primary big" to="/gifts/assignment">Your person</Link>
+          )}
+          <Link className="btn big" to="/gifts/family">Everyone’s lists</Link>
+        </div>
       </div>
     )
   }
@@ -228,10 +233,12 @@ export default function SecretSanta() {
       <h1>Secret Santa</h1>
       <p className="lede">
         Check that everyone who should be in the drawing has a list. Draw names, look them over, then lock.
-        After it is locked, this screen no longer shows who has whom.
+        After names are drawn, everyone in the exchange can see who is paired with whom.
       </p>
       {(error || state.exchangeError) && <p className="form-error">{error || state.exchangeError}</p>}
       <p className="status-pill">{status === 'locked' ? 'Locked' : status === 'draft' ? 'Drawn, not locked' : 'Not drawn yet'}</p>
+
+      {(status === 'draft' || status === 'locked') && <PairingBoard />}
 
       <details className="roster-details" open={mode === 'draw'}>
         <summary>Who’s in the drawing ({roster.length})</summary>
@@ -338,7 +345,7 @@ export default function SecretSanta() {
       {status === 'draft' && assignments && (
         <section className="card pad">
           <h2>This drawing</h2>
-          <p className="lede">Locking hides this list. Each person then sees only their own name.</p>
+          <p className="lede">This is the current draft. You can re-roll or lock it. The same pairings are shown above.</p>
           <ul className="pair-list">
             {assignments.map((row) => (
               <li key={row.giver_id}>
@@ -347,9 +354,6 @@ export default function SecretSanta() {
             ))}
           </ul>
         </section>
-      )}
-      {status === 'locked' && (
-        <div className="banner">The drawing is locked. The full list is hidden here, including for Andrew and Megan.</div>
       )}
 
       <section className="card pad">
