@@ -183,7 +183,7 @@ export default function Gifts() {
             <Link className="btn big primary" to="/gifts/people">
               Family list and link
             </Link>
-            <Link className="btn big" to="/gifts/santa">
+            <Link className="btn big primary" to="/gifts/santa">
               Secret Santa
             </Link>
             <Link className="btn big" to="/gifts/assignment">
@@ -291,6 +291,9 @@ export default function Gifts() {
         <div className="stack-links" style={{ marginTop: 16 }}>
           <Link className="btn big primary" to="/gifts/assignment">
             See who you are buying for
+          </Link>
+          <Link className="btn big" to="/gifts/santa">
+            See all pairings
           </Link>
         </div>
       )}

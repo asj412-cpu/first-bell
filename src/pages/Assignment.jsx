@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconBack } from '../components/Icons.jsx'
+import PairingBoard from '../components/PairingBoard.jsx'
 import WishCard from '../components/WishCard.jsx'
 import { myAssignment } from '../lib/exchange.js'
 import { fromDbItem } from '../lib/gifts.js'
@@ -111,7 +112,7 @@ export default function Assignment() {
         <p className="lede">
           {status === 'locked' || status === 'draft'
             ? 'Your name is not in this drawing.'
-            : 'When the drawing is made, the person you are buying for shows up here. You will not see anyone else’s match.'}
+            : 'When the drawing is made, the person you are buying for shows up here. The full pairing list is also below.'}
         </p>
       )}
       {receiverName && (
@@ -140,6 +141,9 @@ export default function Assignment() {
           {items.length === 0 && <p className="lede">{receiverName} has not added ideas yet.</p>}
         </>
       )}
+      <div style={{ marginTop: 28 }}>
+        <PairingBoard />
+      </div>
       {family.length > 0 && (
         <section className="managed-draw" aria-labelledby="family-draw" style={{ marginTop: 28 }}>
           <h2 className="section-label" id="family-draw">Your family’s people</h2>
