@@ -1,0 +1,389 @@
+{
+  "id": "2026-12-07-claire",
+  "kidKey": "claire",
+  "weekStart": "2026-12-07",
+  "weekEnd": "2026-12-14",
+  "title": "Week of Dec 7–11",
+  "teacher": "Mrs. Krigbaum",
+  "school": "Creekview",
+  "peekLabel": "First Grade Peek of the Week, December 7–11, 2026 (Week 16)",
+  "summary": "Short, parent-led practice for Claire (1st grade, Mrs. Krigbaum, Creekview) for the week of December 7–11, 2026. The skills, word lists, and sentences come from this week's Peek of the Week and the official UFLI Home Practice pages for Lessons 64 and 65. Anything I added is marked as an extra.",
+  "focus": {
+    "calloutLead": "Highest-leverage practice this week",
+    "lead": "A September 28 note from Mrs. Krigbaum is still the Friday routine: a progress-monitoring check of the spelling pattern and irregular words. This Friday, December 11, that means Lesson 64 (-ed), Lesson 65 (-ing), and the irregular words any, many, been, and into. A calm 10-minute review Thursday evening or Friday morning is the best use of time.",
+    "body": "From the December 7–11 Peek of the Week, Claire's class is working on UFLI Lesson 64 (-ed) and Lesson 65 (-ing); reading and understanding persuasive text and using it to write a Friendly Letter; writing Friendly Letters with persuasive language; understanding, interpreting, and organizing data on a bar graph and a picture graph; the importance of beliefs and traditions in a family and a community; and recognizable patterns with the seasons.",
+    "homeworkQuote": "UFLI Home Practice (in the Wednesday folder); read every night; practice writing sentences using correct capitalization and punctuation; fact fluency, practice basic math facts to 20; and the Class Link apps Lexia and IXL.",
+    "homeworkCite": "Mrs. Krigbaum, Suggested Homework, Peek of the Week, December 7–11, 2026",
+    "standingRoutine": "A September 28 note from Mrs. Krigbaum is still the standing routine: Claire reads from her phonics binder Thursday through Monday and returns it on Tuesdays. The current week's phonics pattern paper stays at home in the plastic envelope for practice."
+  },
+  "howTo": {
+    "intro": "Each activity is 10 to 20 minutes at the kitchen table. Stop while it is still going well. If the Wednesday folder or the phonics-binder envelope has a slightly different word list than the official UFLI sheets below, use the paper that came home first.",
+    "bullets": [
+      "Materials you already have: sticky notes or index cards, a pencil, paper, a picture book or library book, and small counters such as cereal, beans, or spoons.",
+      "Keep it warm and short. Celebrate a close try, then help her fix it.",
+      "Tuesday, December 8: send the phonics binder back if it is still at home. Wednesday, December 9: library day for Mrs. Krigbaum's class, and the UFLI Home Practice sheet is in the Wednesday folder.",
+      "The Holiday Toy Drive runs December 2–9. Dress Up Days are December 14–18 (the Peek has the details). The Christmas party is December 18, 9:30–10:15, with early release at 1:05. Students return to school January 6.",
+      "Reminders from the Peek: label water bottles, label coats and jackets, bring wired headphones, and bring one healthy mess-free snack (nothing that leaves fingers sticky, oily, or messy)."
+    ]
+  },
+  "planNote": "Times are America/Chicago (CT). This is a simple rhythm, not a required homework schedule.",
+  "plan": [
+    {
+      "id": "mon",
+      "date": "2026-12-07",
+      "endDate": null,
+      "label": "Mon, Dec 7",
+      "about": "Binder practice; Lesson 64 head start",
+      "doTogether": "Read tonight, then a few minutes of facts to 20. Activity 1 is a head start on Lesson 64 (-ed) before the Wednesday folder.",
+      "activityIds": [
+        "a1"
+      ]
+    },
+    {
+      "id": "tue",
+      "date": "2026-12-08",
+      "endDate": null,
+      "label": "Tue, Dec 8",
+      "about": "Binder return day",
+      "doTogether": "Send the phonics binder back if it is still at home. Nightly reading, then 5 minutes of facts to 20.",
+      "activityIds": []
+    },
+    {
+      "id": "wed",
+      "date": "2026-12-09",
+      "endDate": null,
+      "label": "Wed, Dec 9",
+      "about": "Library day; Wednesday folder",
+      "doTogether": "Library day for Mrs. Krigbaum's class. After school, do Activity 1 with the UFLI Home Practice sheet, then Activity 2 if she has energy. Read at night.",
+      "activityIds": [
+        "a1",
+        "a2"
+      ]
+    },
+    {
+      "id": "thu",
+      "date": "2026-12-10",
+      "endDate": null,
+      "label": "Thu, Dec 10",
+      "about": "Binder practice starts",
+      "doTogether": "Activities 3 and 4 (irregular words and the Friendly Letter). Start Activity 5 if she is ready. Read at night.",
+      "activityIds": [
+        "a3",
+        "a4",
+        "a5"
+      ]
+    },
+    {
+      "id": "fri",
+      "date": "2026-12-11",
+      "endDate": null,
+      "label": "Fri, Dec 11",
+      "about": "Progress monitoring at school",
+      "doTogether": "10-minute review of the word lists before school. After school, keep it light: Activity 6 or just read for fun.",
+      "activityIds": [
+        "a6"
+      ]
+    },
+    {
+      "id": "sat-mon",
+      "date": "2026-12-12",
+      "endDate": "2026-12-14",
+      "label": "Sat–Mon, Dec 12–14",
+      "about": "Binder practice; Dress Up Days start Dec 14",
+      "doTogether": "Keep nightly reading and binder practice, and revisit Activity 4 or 5 if she liked it. Dress Up Days run December 14–18.",
+      "activityIds": [
+        "a4",
+        "a5"
+      ]
+    }
+  ],
+  "wordsNote": "Copied from the official Lesson 64 and Lesson 65 Home Practice pages. The Peek links Home Practice and the Home Support Guide. Use the Wednesday-folder sheet if it differs.",
+  "wordLists": [
+    {
+      "lesson": "64: -ed",
+      "sampleWords": [
+        "yelled",
+        "pulled",
+        "fixed",
+        "picked",
+        "ended",
+        "rested"
+      ],
+      "chains": [
+        "fill → filled",
+        "block → blocked",
+        "call → called",
+        "wish → wished"
+      ],
+      "heartWords": [
+        "any",
+        "many"
+      ],
+      "sentences": [
+        "She fixed many of the kites.",
+        "Have they missed any of the shots?"
+      ]
+    },
+    {
+      "lesson": "65: -ing",
+      "sampleWords": [
+        "asking",
+        "sending",
+        "resting",
+        "fishing",
+        "thinking",
+        "singing"
+      ],
+      "chains": [
+        "act → acting",
+        "help → helping",
+        "sink → sinking",
+        "stand → standing"
+      ],
+      "heartWords": [
+        "been",
+        "into"
+      ],
+      "sentences": [
+        "Have you been camping?",
+        "He is lifting the box into the trunk."
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "number": 1,
+      "title": "-ed word work",
+      "goal": "Read and spell UFLI Lesson 64 words that end in -ed.",
+      "time": "10–15 minutes",
+      "materials": "Sticky notes or index cards, a pencil, and the Lesson 64 Home Practice sheet if it is home.",
+      "steps": [
+        {
+          "title": "Write the base word",
+          "detail": "Write fill. She spells it as you say it. This follows the Home Practice script: write the word, then add ed at the end."
+        },
+        {
+          "title": "Add -ed",
+          "detail": "Add ed at the end. She reads the new word: filled."
+        },
+        {
+          "title": "Do the other three",
+          "detail": "Repeat with block → blocked, call → called, and wish → wished."
+        },
+        {
+          "title": "Read the sample words",
+          "detail": "She reads: yelled, pulled, fixed, picked, ended, rested."
+        }
+      ],
+      "easier": "You write each word and she only reads it.",
+      "harder": "She writes all four word-work pairs on paper, then reads the two official sentences.",
+      "gotIt": "She can read and spell filled, blocked, called, and wished, and read the six sample words."
+    },
+    {
+      "id": "a2",
+      "number": 2,
+      "title": "-ing word work",
+      "goal": "Read and spell UFLI Lesson 65 words that end in -ing.",
+      "time": "10–15 minutes",
+      "materials": "Sticky notes or index cards, a pencil, and the Lesson 65 Home Practice sheet if it is home.",
+      "steps": [
+        {
+          "title": "Write the base word",
+          "detail": "Write act. She spells it as you say it."
+        },
+        {
+          "title": "Add -ing",
+          "detail": "Add ing at the end. She reads the new word: acting."
+        },
+        {
+          "title": "Do the other three",
+          "detail": "Repeat with help → helping, sink → sinking, and stand → standing."
+        },
+        {
+          "title": "Read the sample words",
+          "detail": "She reads: asking, sending, resting, fishing, thinking, singing."
+        }
+      ],
+      "easier": "You write each word and she only reads it.",
+      "harder": "She writes all four word-work pairs on paper, then reads the two official sentences.",
+      "gotIt": "She can read and spell acting, helping, sinking, and standing, and read the six sample words."
+    },
+    {
+      "id": "a3",
+      "number": 3,
+      "title": "Irregular words and sentences",
+      "goal": "Read and write the irregular words from UFLI 64 and 65: any, many, been, and into, using the official sentences.",
+      "time": "10 minutes",
+      "materials": "Four index cards or sticky notes, a pencil, and a small piece of paper.",
+      "steps": [
+        {
+          "title": "Make four cards",
+          "detail": "Write any, many, been, and into, one word per card."
+        },
+        {
+          "title": "Read, then hide",
+          "detail": "Mix the cards. She reads each one, then you flip it over and she writes it on a scrap of paper. Check together and fix any letters."
+        },
+        {
+          "title": "Read the official sentences",
+          "detail": "She reads: \"She fixed many of the kites.\" \"Have they missed any of the shots?\" \"Have you been camping?\" \"He is lifting the box into the trunk.\""
+        }
+      ],
+      "easier": "Practice only any and many first, and do been and into another day.",
+      "harder": "She writes \"Have you been camping?\" from memory after hearing it once. Check the capital letter and question mark.",
+      "gotIt": "She can read all four words quickly and write any and many correctly without looking."
+    },
+    {
+      "id": "a4",
+      "number": 4,
+      "title": "Persuasive text and a Friendly Letter",
+      "goal": "Talk about persuasive writing, which is this week's reading and writing focus, and practice a Friendly Letter.",
+      "time": "10–15 minutes",
+      "materials": "Paper, a pencil, and a book or note she has read this week.",
+      "steps": [
+        {
+          "title": "Talk about persuading",
+          "detail": "Ask what it means to try to convince someone of something. Ask what she would like to convince someone to do, and why."
+        },
+        {
+          "title": "Say it first",
+          "detail": "Have her say a short letter out loud to a family member."
+        },
+        {
+          "title": "Write it",
+          "detail": "She writes a short letter. Let her use whatever format her class has shown her. Help with spelling only if she asks."
+        },
+        {
+          "title": "Check the sentences",
+          "detail": "Look together for a capital letter at the start and an end mark, the same sentence habit as the Peek's suggested homework."
+        }
+      ],
+      "easier": "She says the letter and you write it down for her to copy one sentence.",
+      "harder": "She writes two reasons, each as its own sentence.",
+      "gotIt": "She can tell you one reason to persuade someone and write at least one sentence with a capital and an end mark."
+    },
+    {
+      "id": "a5",
+      "number": 5,
+      "title": "Capital letters and end marks",
+      "goal": "Practice writing sentences using correct capitalization and punctuation, from the suggested homework.",
+      "time": "10 minutes",
+      "materials": "Paper and a pencil.",
+      "steps": [
+        {
+          "title": "Pick a sentence",
+          "detail": "Use one of the official UFLI sentences above, or one of her own."
+        },
+        {
+          "title": "Say it, then write it",
+          "detail": "She says it out loud, then writes it."
+        },
+        {
+          "title": "Check together",
+          "detail": "Look for a capital at the start, spaces between words, and an end mark."
+        }
+      ],
+      "easier": "Write the sentence in light pencil and she traces it.",
+      "harder": "She writes two sentences from her own ideas.",
+      "gotIt": "She can write one sentence with a capital letter and an end mark."
+    },
+    {
+      "id": "a6",
+      "number": 6,
+      "title": "Bar graph and picture graph, plus facts to 20",
+      "goal": "Talk about data on a bar graph and a picture graph, this week's math focus, and keep up fact fluency to 20.",
+      "time": "10–15 minutes",
+      "materials": "Counters such as cereal or beans, paper, and a pencil.",
+      "steps": [
+        {
+          "title": "Sort something",
+          "detail": "Sort a small pile into groups, such as two kinds of cereal or socks by color."
+        },
+        {
+          "title": "Make a picture graph",
+          "detail": "On paper, she draws one small picture per item in each group, lined up in a row."
+        },
+        {
+          "title": "Make a bar graph",
+          "detail": "Next, she colors one square for each item. Ask which group has more, which has fewer, and how many in all."
+        },
+        {
+          "title": "Facts to 20",
+          "detail": "End with a few quick addition and subtraction facts within 20."
+        }
+      ],
+      "easier": "Use only two groups and small counts.",
+      "harder": "She makes up two questions about her graph and answers them.",
+      "gotIt": "She can read her graph and say which group has the most and which has the fewest."
+    },
+    {
+      "id": "a7",
+      "number": 7,
+      "title": "Beliefs, traditions, and seasons",
+      "goal": "Talk about this week's social studies focus (beliefs and traditions in a family and a community) and science focus (recognizable patterns with the seasons).",
+      "time": "10 minutes",
+      "materials": "Nothing needed. A window helps.",
+      "steps": [
+        {
+          "title": "Family traditions",
+          "detail": "Ask what a tradition in your family is and why it matters to you."
+        },
+        {
+          "title": "Seasons",
+          "detail": "Ask what patterns she notices with the seasons. Let her answer before you offer ideas."
+        }
+      ],
+      "easier": "Pick one question only.",
+      "harder": "She tells you one tradition and one season pattern in full sentences.",
+      "gotIt": "She can name one family tradition and one pattern she recognizes with the seasons."
+    }
+  ],
+  "extrasIntro": "These are optional. The first two come from her suggested homework. The third is an extra I added and it is not required.",
+  "extras": [
+    {
+      "text": "Lexia or IXL on Class Link, if you already use those school apps at home. A short session is enough; skip this if login is a hassle tonight.",
+      "official": true
+    },
+    {
+      "text": "Nightly reading, even on a busy night: 10 minutes of a book she enjoys still counts.",
+      "official": true
+    },
+    {
+      "text": "Extra: read a persuasive or letter-style picture book from the library together. Mrs. Krigbaum did not assign this.",
+      "official": false
+    }
+  ],
+  "links": [
+    {
+      "title": "Peek of the Week, December 7–11",
+      "site": "Google Doc",
+      "href": "https://docs.google.com/document/d/1xY5BItn9UXPxU038i4evW_87tjsPDaktghqRWx887ss/edit"
+    },
+    {
+      "title": "UFLI Foundations toolbox",
+      "site": "ufli.education.ufl.edu",
+      "href": "https://ufli.education.ufl.edu/foundations/toolbox/"
+    },
+    {
+      "title": "Lesson 64 Home Practice (-ed)",
+      "site": "UFLI PDF",
+      "href": "https://ufli.education.ufl.edu/wp-content/uploads/2022/08/64_HomePractice_UFLI-Foundations.pdf"
+    },
+    {
+      "title": "Lesson 65 Home Practice (-ing)",
+      "site": "UFLI PDF",
+      "href": "https://ufli.education.ufl.edu/wp-content/uploads/2022/08/65_HomePractice_UFLI-Foundations.pdf"
+    },
+    {
+      "title": "UFLI Home Support Guide",
+      "site": "UFLI PDF",
+      "href": "https://ufli.education.ufl.edu/wp-content/uploads/2022/09/UFLI_Foundations_Home_Support_Guide_Updated.pdf"
+    }
+  ],
+  "sources": [
+    "Mrs. Krigbaum, First Grade Peek of the Week, December 7–11, 2026 (Week 16)",
+    "Mrs. Krigbaum email, September 28, 2026: phonics binder Thursday–Monday, return Tuesday; Friday progress monitoring",
+    "UFLI Foundations Lesson 64 Home Practice (-ed) and Lesson 65 Home Practice (-ing)"
+  ]
+}
