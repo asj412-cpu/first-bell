@@ -1,5 +1,6 @@
 import claireWeek from './weeks/2026-11-09-claire.json'
 import claireWeekNov16 from './weeks/2026-11-16-claire.json'
+import claireWeekDec07 from './weeks/2026-12-07-claire.json'
 
 /**
  * Monday Peek weeks. To add one:
@@ -8,7 +9,7 @@ import claireWeekNov16 from './weeks/2026-11-16-claire.json'
  * 3. Rebuild. No other code change.
  * Field list: src/data/learning/schema.md
  */
-const WEEKS = [claireWeek, claireWeekNov16]
+const WEEKS = [claireWeek, claireWeekNov16, claireWeekDec07]
 
 for (const week of WEEKS) {
   if (!week?.id || !week.kidKey || !week.weekStart || !week.weekEnd) {
