@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatChain, pairingChains } from './pairings.js'
+import { sortPairsByGiver } from './pairings.js'
 
 const PHOTO = [
   { giver: 'Paul Quiroga', receiver: 'Ryan Stalder' },
@@ -17,26 +17,27 @@ const PHOTO = [
   { giver: 'Noah Wafford', receiver: 'Molly Cress' },
 ]
 
-test('pairingChains finds both Thanksgiving loops', () => {
-  const chains = pairingChains(PHOTO)
-  assert.equal(chains.length, 2)
-  const lines = chains.map(formatChain)
-  assert.equal(lines.length, 2)
-  const short = lines.find((line) => line.split(' → ').length === 5)
-  const long = lines.find((line) => line.split(' → ').length === 9)
-  assert.match(short, /Andrew Johnson/)
-  assert.match(short, /Stephanie Cress/)
-  assert.match(short, /Megan Johnson/)
-  assert.match(short, /Scott Wafford/)
-  assert.ok(short.startsWith(short.split(' → ').at(-1)))
-  assert.match(long, /Haley Stalder → Kevin Cress/)
-  assert.match(long, /Molly Cress → Paul Quiroga/)
-  assert.match(long, /Noah Wafford → Molly Cress/)
-  assert.ok(long.startsWith(long.split(' → ').at(-1)))
+test('sortPairsByGiver lists the 12 Thanksgiving pairs A to Z by giver', () => {
+  const rows = sortPairsByGiver(PHOTO).map((row) => `${row.giver} -> ${row.receiver}`)
+  assert.deepEqual(rows, [
+    'Andrew Johnson -> Stephanie Cress',
+    'Debbie Wafford -> Haley Stalder',
+    'Haley Stalder -> Kevin Cress',
+    'Kevin Cress -> Michelle',
+    'Megan Johnson -> Scott Wafford',
+    'Michelle -> Noah Wafford',
+    'Molly Cress -> Paul Quiroga',
+    'Noah Wafford -> Molly Cress',
+    'Paul Quiroga -> Ryan Stalder',
+    'Ryan Stalder -> Debbie Wafford',
+    'Scott Wafford -> Andrew Johnson',
+    'Stephanie Cress -> Megan Johnson',
+  ])
 })
 
-test('pairingChains ignores empty names and is stable', () => {
-  assert.deepEqual(pairingChains([]), [])
-  assert.equal(pairingChains(PHOTO).length, pairingChains([...PHOTO].reverse()).length)
-  assert.equal(formatChain(pairingChains([{ giver: 'A', receiver: 'B' }, { giver: 'B', receiver: 'A' }])[0]), 'A → B → A')
+test('sortPairsByGiver drops empty rows and does not mutate input', () => {
+  const input = [{ giver: ' B ', receiver: 'A' }, { giver: '', receiver: 'X' }, null]
+  assert.deepEqual(sortPairsByGiver(input), [{ giver: 'B', receiver: 'A' }])
+  assert.equal(input.length, 3)
+  assert.deepEqual(sortPairsByGiver(undefined), [])
 })

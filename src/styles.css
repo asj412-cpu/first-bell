@@ -1536,19 +1536,55 @@ h3 { font-size: 18px; }
 .field input.pin-input, .gate-card .field input.pin-input { font-size: 22px; letter-spacing: 0.5em; text-align: center; }
 .pin-help { font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted, #8a7a70) !important; font-weight: 400 !important; }
 
-.pairing-board { margin: 16px 0; }
-.pairing-chains { display: grid; gap: 12px; margin: 0 0 16px; }
-.pairing-chain {
+.pairing-board { margin: 16px 0; display: grid; gap: 14px; }
+.pairing-status { margin: 0; font-size: 18px; }
+
+.pairing-mine {
+  border: 2px solid var(--terracotta);
+  background: linear-gradient(180deg, rgba(200, 100, 59, 0.10), #fffaf5 75%);
+}
+.pairing-mine-label {
   margin: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(122, 154, 116, 0.12), #fffdf9 70%);
-  font-size: 17px;
-  line-height: 1.55;
-  font-weight: 650;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pairing-mine-name {
+  display: inline-block;
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 600;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
-@media (min-width: 720px) {
-  .pairing-chain { font-size: 18px; }
+.pairing-mine-name.is-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.pairing-mine-open {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
 }
+
+.pairing-all-title { margin: 0; font-size: 24px; }
+.pairing-all-sub { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+.pairing-rows { list-style: none; margin: 12px 0 0; padding: 0; }
+.pairing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-strong);
+  font-size: 20px;
+  line-height: 1.35;
+}
+.pairing-row:first-child { border-top: 0; padding-top: 6px; }
+.pairing-giver, .pairing-receiver { font-weight: 700; overflow-wrap: anywhere; }
+.pairing-verb { font-size: 20px; color: var(--muted); font-weight: 500; }
