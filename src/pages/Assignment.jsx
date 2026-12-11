@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import LoadRetry from '../components/LoadRetry.jsx'
 import { IconBack } from '../components/Icons.jsx'
 import PairingBoard from '../components/PairingBoard.jsx'
 import WishCard from '../components/WishCard.jsx'
@@ -10,31 +11,35 @@ import { managedDrawLines } from '../lib/managed.js'
 import { notInDrawing } from '../lib/profiles.js'
 import { useBell } from '../lib/store.jsx'
 import { supabase } from '../lib/supabase.js'
+import { rpcData, useRemoteLoad } from '../lib/useRemoteLoad.js'
 
 export default function Assignment() {
   const { state, claimGift } = useBell()
   const demo = !supabase || state.backend !== 'live'
-  const [remote, setRemote] = useState(null)
   const [naming, setNaming] = useState(null)
   const [name, setName] = useState(state.session?.name || 'Andrew')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [family, setFamily] = useState([])
 
+  // A null answer is fine here (not in the drawing yet), so only errors and timeouts fail.
+  const { status: loadStatus, data: remote, error: loadError, retry, setData: setRemote } = useRemoteLoad(
+    () => rpcData(supabase, 'get_my_assignment'),
+    { enabled: !demo },
+  )
+
   useEffect(() => {
     if (demo) return undefined
     let cancelled = false
-    supabase.rpc('get_my_assignment').then(({ data, error: rpcError }) => {
-      if (cancelled) return
-      if (rpcError) setError(rpcError.message)
-      else setRemote(data)
-    })
     // Who the people you manage (say your husband or kids) drew. Older databases
     // without this function just show nothing extra.
-    supabase.rpc('get_managed_assignments').then(({ data, error: rpcError }) => {
-      if (cancelled || rpcError || !Array.isArray(data)) return
-      setFamily(managedDrawLines(data))
-    })
+    supabase
+      .rpc('get_managed_assignments')
+      .then(({ data, error: rpcError }) => {
+        if (cancelled || rpcError || !Array.isArray(data)) return
+        setFamily(managedDrawLines(data))
+      })
+      .catch(() => {})
     return () => {
       cancelled = true
     }
@@ -75,7 +80,7 @@ export default function Assignment() {
   }
 
   const admin = state.memberRole === 'owner'
-  const outOfDrawing = !demo && notInDrawing(state.giftAccess) && !receiverName
+  const outOfDrawing = !demo && loadStatus === 'ready' && notInDrawing(state.giftAccess) && !receiverName
 
   async function putBack(item) {
     setBusy(true)
@@ -97,6 +102,8 @@ export default function Assignment() {
       <Link to="/gifts" className="back-link"><IconBack /> Gift lists</Link>
       <div className="kicker">Secret Santa</div>
       <h1>Your person</h1>
+      {!demo && loadStatus === 'error' && !remote && <LoadRetry message={loadError} onRetry={retry} />}
+      {!demo && loadStatus === 'loading' && !remote && <p className="dim">Finding your person…</p>}
       {outOfDrawing && (
         <>
           <p className="lede">
@@ -108,7 +115,7 @@ export default function Assignment() {
           </div>
         </>
       )}
-      {!receiverName && !outOfDrawing && (
+      {!receiverName && !outOfDrawing && (demo || loadStatus === 'ready') && (
         <p className="lede">
           {status === 'locked' || status === 'draft'
             ? 'Your name is not in this drawing.'

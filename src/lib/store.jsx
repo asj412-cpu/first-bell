@@ -131,11 +131,14 @@ export function BellProvider({ children }) {
   }, [patch])
 
   const bootstrapGen = useRef(0)
+  // Who the last (or in-flight) bootstrap was for. undefined = none yet or it failed, null = signed out.
+  const bootUser = useRef(undefined)
 
   const bootstrapLive = useCallback(
     async (user) => {
       const gen = ++bootstrapGen.current
       const current = () => bootstrapGen.current === gen
+      bootUser.current = user?.id ?? null
       try {
         const { data: party, error: partyErr } = await supabase
           .from('parties')
@@ -224,6 +227,7 @@ export function BellProvider({ children }) {
         }
       } catch (err) {
         if (!current()) return
+        bootUser.current = undefined // let the next auth event try again
         patch({
           backend: 'offline',
           backendMessage: err.message || 'Supabase is unreachable.',
@@ -271,7 +275,21 @@ export function BellProvider({ children }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'INITIAL_SESSION') return
-      bootstrapLive(session?.user ?? null)
+      const user = session?.user ?? null
+      // supabase-js re-emits SIGNED_IN when a tab regains focus and TOKEN_REFRESHED
+      // when the hour is up. For the same person nothing about the household changed,
+      // so a second full bootstrap only races the first one (and the auth lock on
+      // iOS Safari). Only a different person, a sign-out, or a profile update reloads.
+      const sameUserEvent = event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED'
+      // Never call back into supabase from inside its own auth callback: hand the
+      // work to the next tick so the auth lock is released first. The same-user check
+      // runs then, because the first getSession() (which may itself refresh an expired
+      // token and emit TOKEN_REFRESHED) has started its own bootstrap by that time.
+      setTimeout(() => {
+        if (cancelled) return
+        if (sameUserEvent && bootUser.current === (user?.id ?? null)) return
+        bootstrapLive(user)
+      }, 0)
     })
 
     return () => {
@@ -863,6 +881,11 @@ export function BellProvider({ children }) {
         } else {
           applyVnext({ type: 'save-own-items', listId, items })
         }
+      },
+      async retryBoot() {
+        if (!supabase) return
+        const { data } = await supabase.auth.getSession()
+        await bootstrapLive(data.session?.user ?? null)
       },
       async refreshAccess() {
         if (!supabase) return
