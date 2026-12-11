@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import LoadRetry from './LoadRetry.jsx'
 import { sortPairsByGiver } from '../lib/pairings.js'
 import { useBell } from '../lib/store.jsx'
 import { supabase } from '../lib/supabase.js'
+import { rpcData, useRemoteLoad } from '../lib/useRemoteLoad.js'
 
 /**
  * Full Secret Santa drawing for signed-in exchange members.
@@ -13,42 +15,37 @@ import { supabase } from '../lib/supabase.js'
 export default function PairingBoard() {
   const { state } = useBell()
   const live = Boolean(supabase) && state.backend === 'live' && Boolean(state.session)
-  const [data, setData] = useState(null)
   const [mine, setMine] = useState(null)
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(live)
+  const { status, data, error, retry } = useRemoteLoad(() => rpcData(supabase, 'get_exchange_pairings'), { enabled: live })
 
+  // Your own match is a nice-to-have: never block the board on it.
   useEffect(() => {
     if (!live) return undefined
     let cancelled = false
-    setLoading(true)
-    supabase.rpc('get_exchange_pairings').then(({ data: rows, error: rpcError }) => {
-      if (cancelled) return
-      setLoading(false)
-      if (rpcError) setError(rpcError.message || 'Could not load the pairings')
-      else setData(rows)
-    })
-    supabase.rpc('get_my_assignment').then(({ data: row, error: rpcError }) => {
-      if (cancelled || rpcError) return
-      setMine(row)
-    })
+    supabase
+      .rpc('get_my_assignment')
+      .then(({ data: row, error: rpcError }) => {
+        if (cancelled || rpcError) return
+        setMine(row)
+      })
+      .catch(() => {})
     return () => {
       cancelled = true
     }
   }, [live])
 
   if (!live && !data) return null
-  if (loading) {
+  if (status === 'loading' && !data) {
     return (
       <section className="card pad pairing-board">
         <p className="pairing-status">Loading the pairings…</p>
       </section>
     )
   }
-  if (error) {
+  if (status === 'error' && !data) {
     return (
       <section className="card pad pairing-board">
-        <p className="form-error pairing-status" role="alert">{error}</p>
+        <LoadRetry message={error} onRetry={retry} />
       </section>
     )
   }

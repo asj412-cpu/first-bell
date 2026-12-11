@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Avatar from '../components/Avatar.jsx'
+import LoadRetry from '../components/LoadRetry.jsx'
 import { IconBack } from '../components/Icons.jsx'
 import { directoryLine, directoryLink, sortDirectoryGroups } from '../lib/profiles.js'
 import { useBell } from '../lib/store.jsx'
 import { supabase } from '../lib/supabase.js'
+import { rpcData, useRemoteLoad } from '../lib/useRemoteLoad.js'
 
 /**
  * Everyone's list, grouped by household. Shows names and idea counts only. It never
@@ -14,21 +15,13 @@ import { supabase } from '../lib/supabase.js'
 export default function FamilyDirectory() {
   const { state } = useBell()
   const live = Boolean(supabase) && state.backend === 'live'
-  const [data, setData] = useState(null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    if (!live) return undefined
-    let cancelled = false
-    supabase.rpc('get_family_directory').then(({ data: rows, error: rpcError }) => {
-      if (cancelled) return
-      if (rpcError) setError(rpcError.message || 'Could not load the family lists')
-      else setData(rows)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [live])
+  const { status, data, error, retry } = useRemoteLoad(
+    () => rpcData(supabase, 'get_family_directory').then((rows) => {
+      if (!rows || !Array.isArray(rows.groups)) throw new Error('Couldn’t load — try again.')
+      return rows
+    }),
+    { enabled: live },
+  )
 
   const groups = sortDirectoryGroups(data?.groups, data?.mine_label)
   const total = groups.reduce((sum, group) => sum + (group.lists || []).length, 0)
@@ -42,8 +35,8 @@ export default function FamilyDirectory() {
         Tap a name to see their list and mark what you’re buying. They never see what you mark.
       </p>
       {!live && <p className="dim">The family lists need the live family site.</p>}
-      {error && <p className="form-error" role="alert">{error}</p>}
-      {live && !data && !error && <p className="dim">Loading the family…</p>}
+      {live && status === 'error' && !data && <LoadRetry message={error} onRetry={retry} />}
+      {live && status === 'loading' && !data && <p className="dim">Loading the family…</p>}
       {data && total === 0 && <p className="dim">No lists yet.</p>}
       {groups.map((group) => (
         <section key={group.label} className="directory-group" aria-label={group.label}>

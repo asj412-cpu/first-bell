@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AppShell from './components/AppShell.jsx'
 import EmailLinkHandler from './components/EmailLinkHandler.jsx'
+import LoadRetry from './components/LoadRetry.jsx'
 import { useBell } from './lib/store.jsx'
 import Calendar from './pages/Calendar.jsx'
 import AuthConfirm from './pages/AuthConfirm.jsx'
@@ -28,6 +29,22 @@ import FamilyProfiles from './pages/FamilyProfiles.jsx'
 import Settings from './pages/Settings.jsx'
 
 function BootScreen() {
+  const { retryBoot } = useBell()
+  const retryRef = useRef(retryBoot)
+  retryRef.current = retryBoot
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 10000)
+    // A phone that was asleep mid-load: try again as soon as the tab is back.
+    function onVisible() {
+      if (document.visibilityState === 'visible') retryRef.current()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [])
   return (
     <div className="gate">
       <div className="gate-bg" aria-hidden="true" />
@@ -35,6 +52,7 @@ function BootScreen() {
         <img className="bell" src="/icons/icon-192.png" alt="" />
         <div className="eyebrow">Mi Casa</div>
         <h1>Opening the house…</h1>
+        {slow && <LoadRetry message="Couldn’t load — try again." onRetry={() => { setSlow(false); retryRef.current() }} />}
       </div>
     </div>
   )

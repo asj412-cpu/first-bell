@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { IconBack } from '../components/Icons.jsx'
+import LoadRetry from '../components/LoadRetry.jsx'
 import WishCard from '../components/WishCard.jsx'
 import { isStarterItem } from '../lib/exchange.js'
 import { findListBySlug, listUsesLocalCatalog, presentItems, publicPayloadToList } from '../lib/gifts.js'
 import { useBell } from '../lib/store.jsx'
 import { supabase } from '../lib/supabase.js'
+import { useRemoteLoad } from '../lib/useRemoteLoad.js'
 import { managedLabel } from '../lib/managed.js'
 import { canPutBack } from '../lib/purchases.js'
 
@@ -13,8 +15,6 @@ export default function PublicGift() {
   const { slug } = useParams()
   const { state, claimGift } = useBell()
   const local = findListBySlug(state.giftLists, slug)
-  const [remote, setRemote] = useState(null)
-  const [mode, setMode] = useState(supabase ? 'loading' : local ? 'local' : 'missing')
   const [naming, setNaming] = useState(null)
   const [name, setName] = useState('')
   const [error, setError] = useState('')
@@ -51,46 +51,51 @@ export default function PublicGift() {
     }
   }, [state.session])
 
-  useEffect(() => {
-    let cancelled = false
-    if (!supabase) {
-      setMode(local ? 'local' : 'missing')
-      return undefined
-    }
-    setMode('loading')
-    supabase.rpc('get_shared_gift_list', { p_slug: slug }).then(({ data, error: rpcError }) => {
-      if (cancelled) return
-      if (!rpcError && data?.list) {
-        const next = publicPayloadToList(data)
-        if ((next.items || []).length && (next.items || []).every(isStarterItem)) {
-          setMode(local ? 'local' : 'missing')
-          return
-        }
-        setRemote(next)
-        setMode('remote')
-        return
+  // 'remote' = the list came from the database; 'none' = no usable remote list
+  // (fall back to this device's copy, or "That list isn't here").
+  const { status: loadStatus, data: loaded, error: loadError, retry, setData: setLoaded } = useRemoteLoad(
+    async () => {
+      const first = await supabase.rpc('get_shared_gift_list', { p_slug: slug })
+      if (!first.error && first.data?.list) {
+        const next = publicPayloadToList(first.data)
+        if ((next.items || []).length && (next.items || []).every(isStarterItem)) return { kind: 'none' }
+        return { kind: 'remote', next }
       }
-      supabase.rpc('get_public_gift_list', { p_slug: slug }).then((fallback) => {
-        if (cancelled) return
-        const next = fallback.data ? publicPayloadToList(fallback.data) : null
-        if (next && !(next.items || []).every(isStarterItem)) {
-          setRemote(next)
-          setMode('remote')
-          return
-        }
-        setMode(local ? 'local' : 'missing')
-      })
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [slug, local])
+      const fallback = await supabase.rpc('get_public_gift_list', { p_slug: slug })
+      const next = fallback.data ? publicPayloadToList(fallback.data) : null
+      if (next && !(next.items || []).every(isStarterItem)) return { kind: 'remote', next }
+      return { kind: 'none' }
+    },
+    { enabled: Boolean(supabase), deps: [slug] },
+  )
+  const remote = loaded?.kind === 'remote' ? loaded.next : null
+  const setRemote = (next) => setLoaded({ kind: 'remote', next })
+  const mode = !supabase
+    ? local ? 'local' : 'missing'
+    : loadStatus === 'error' && !loaded
+      ? 'error'
+      : loadStatus === 'loading' && !loaded
+        ? 'loading'
+        : loaded?.kind === 'remote'
+          ? 'remote'
+          : local ? 'local' : 'missing'
 
   const list = mode === 'remote' ? remote : local
   if (mode === 'loading') {
     return (
       <div className="guest-page gift-guest">
         <div className="gift-guest-head"><h1>Opening the list…</h1></div>
+      </div>
+    )
+  }
+  if (mode === 'error') {
+    return (
+      <div className="guest-page gift-guest">
+        <div className="gift-guest-head">
+          <div className="kicker">Mi Casa</div>
+          <h1>Opening the list</h1>
+          <LoadRetry message={loadError} onRetry={retry} />
+        </div>
       </div>
     )
   }
